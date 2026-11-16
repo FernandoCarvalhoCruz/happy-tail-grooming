@@ -1,0 +1,10 @@
+{
+  "name": "happy-tail-grooming",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Happy Tail Grooming website",
+  "scripts": {
+    "build": "node --check dist/app.js && node --check dist/catalogue-data.js",
+    "preview": "python -m http.server 4173 --directory dist"
+  }
+}
