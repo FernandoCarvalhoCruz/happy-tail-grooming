@@ -64,3 +64,9 @@ main>.why{background:transparent}
 /* Client revision: handwritten opening slogan. */
 .hero h1{font-family:'Caveat',cursive;color:var(--pink);font-weight:700;font-size:80px;letter-spacing:-1px;line-height:1.05}.hero h1 span{font-size:.85em}
 @media(max-width:740px){.hero h1{font-size:clamp(54px,13vw,72px)}}
+
+/* Gentle scroll entrances. Content stays visible if JavaScript is unavailable. */
+.scroll-reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease var(--reveal-delay,0ms),transform .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)}
+.scroll-reveal.scroll-visible{opacity:1;transform:translateY(0)}
+.scroll-reveal:focus-within{opacity:1;transform:none;transition:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-reveal{opacity:1;transform:none;transition:none}}
