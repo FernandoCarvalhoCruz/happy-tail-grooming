@@ -51,7 +51,7 @@ window.groomingCatalogue = [
   },
   {
     "title": "Wash and Tidy (Glow Up)",
-    "description": "Perfect for medium to long-haired pets, regular maintenance between full grooming appointments, or a puppy's first grooming experience. This service includes a wash with premium hypoallergenic shampoo and conditioner, blow-dry, brushing, and trimming around the feet, face, and hygiene area.",
+    "description": "Perfect for medium to long-haired furry babies, regular maintenance between full grooming appointments, or a puppy's first grooming experience. This service includes a wash with premium hypoallergenic shampoo and conditioner, blow-dry, brushing, and trimming around the feet, face, and hygiene area.",
     "rows": [
       {
         "label": "X-Small (up to 5 kg)",
@@ -100,7 +100,7 @@ window.groomingCatalogue = [
   },
   {
     "title": "Wash and Dry (Wag and Go)",
-    "description": "Recommended for short-haired pets, this service provides a refreshing and gentle cleaning experience. It includes a wash with premium hypoallergenic shampoo and conditioner, blow-dry, and hygiene area care.",
+    "description": "Recommended for short-haired furry babies, this service provides a refreshing and gentle cleaning experience. It includes a wash with premium hypoallergenic shampoo and conditioner, blow-dry, and hygiene area care.",
     "rows": [
       {
         "label": "X-Small (up to 5 kg)",
@@ -170,7 +170,7 @@ window.groomingCatalogue = [
   },
   {
     "title": "Additional Grooming Services",
-    "description": "Enhance your pet's grooming experience with our additional care options, designed to improve hygiene, comfort, and coat health.",
+    "description": "Enhance your furry baby's grooming experience with our additional care options, designed to improve hygiene, comfort, and coat health.",
     "rows": [
       {
         "label": "Nail Clip + File",
@@ -198,7 +198,7 @@ window.groomingCatalogue = [
         "price": 25,
         "fromPrice": true,
         "duration": null,
-        "note": "Gentle removal of tangles to keep your pet's coat smooth and comfortable."
+        "note": "Gentle removal of tangles to keep your furry baby's coat smooth and comfortable."
       }
     ],
     "notes": [
