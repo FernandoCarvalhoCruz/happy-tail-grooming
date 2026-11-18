@@ -114,14 +114,13 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
  toggle.onclick=()=>{paused=!paused;update()};document.body.append(toggle);document.addEventListener('visibilitychange',update);motion.addEventListener('change',update);update();
 })();
 
-// Fade in once on entering the viewport, with no positional movement.
+// AOS fade-down: enter from above while becoming visible.
 (()=>{
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- if(motion.matches||!('IntersectionObserver' in window))return;
+ if(!window.AOS||motion.matches)return;
  const elements=[...document.querySelectorAll('.why-grid article,.spa-photo,.spa-card,.service-card,.special-grid article,.gallery-featured,.gallery-thumbnails,.review-carousel,.about-photo')];
- const show=element=>{element.classList.add('fade-visible');observer.unobserve(element)};
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)show(entry.target)}),{threshold:0.08});
- elements.forEach(element=>{element.classList.add('fade-in');observer.observe(element)});
- document.addEventListener('focusin',event=>{const element=event.target.closest('.fade-in');if(element)show(element)});
- motion.addEventListener('change',()=>{if(motion.matches){elements.forEach(show);observer.disconnect()}});
+ elements.forEach(element=>element.setAttribute('data-aos','fade-down'));
+ AOS.init({duration:850,easing:'ease-out-cubic',offset:40,once:true,mirror:false,disable:()=>motion.matches});
+ document.addEventListener('focusin',event=>{const element=event.target.closest('[data-aos]');if(element)element.classList.add('aos-animate')});
+ motion.addEventListener('change',()=>{if(motion.matches)elements.forEach(element=>element.removeAttribute('data-aos'));else{elements.forEach(element=>element.setAttribute('data-aos','fade-down'));AOS.refreshHard()}});
 })();

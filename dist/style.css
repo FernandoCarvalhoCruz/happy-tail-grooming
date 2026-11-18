@@ -65,7 +65,6 @@ main>.why{background:transparent}
 .hero h1{font-family:'Caveat',cursive;color:var(--pink);font-weight:700;font-size:80px;letter-spacing:-1px;line-height:1.05}.hero h1 span{font-size:.85em}
 @media(max-width:740px){.hero h1{font-size:clamp(54px,13vw,72px)}}
 
-/* Scroll fade-in: opacity only, preserving layout and existing transforms. */
-.fade-in{opacity:0;transition:opacity .85s ease}
-.fade-in.fade-visible,.fade-in:focus-within{opacity:1}
-@media(prefers-reduced-motion:reduce){.fade-in{opacity:1;transition:none}}
+/* Accessible AOS animation fallback. */
+[data-aos]:focus-within{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){[data-aos]{opacity:1!important;transform:none!important;transition:none!important}}
