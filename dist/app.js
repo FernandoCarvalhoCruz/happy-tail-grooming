@@ -113,3 +113,15 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
  function update(){document.body.classList.toggle('bubbles-paused',paused||document.hidden);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play background bubbles':'Pause background bubbles');toggle.title=paused?'Play background bubbles':'Pause background bubbles';toggle.textContent=paused?'▷':'Ⅱ';toggle.hidden=motion.matches}
  toggle.onclick=()=>{paused=!paused;update()};document.body.append(toggle);document.addEventListener('visibilitychange',update);motion.addEventListener('change',update);update();
 })();
+
+// Fade in once on entering the viewport, with no positional movement.
+(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(motion.matches||!('IntersectionObserver' in window))return;
+ const elements=[...document.querySelectorAll('.why-grid article,.spa-photo,.spa-card,.service-card,.special-grid article,.gallery-featured,.gallery-thumbnails,.review-carousel,.about-photo')];
+ const show=element=>{element.classList.add('fade-visible');observer.unobserve(element)};
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)show(entry.target)}),{threshold:0.08});
+ elements.forEach(element=>{element.classList.add('fade-in');observer.observe(element)});
+ document.addEventListener('focusin',event=>{const element=event.target.closest('.fade-in');if(element)show(element)});
+ motion.addEventListener('change',()=>{if(motion.matches){elements.forEach(show);observer.disconnect()}});
+})();
