@@ -113,15 +113,3 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
  function update(){document.body.classList.toggle('bubbles-paused',paused||document.hidden);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play background bubbles':'Pause background bubbles');toggle.title=paused?'Play background bubbles':'Pause background bubbles';toggle.textContent=paused?'▷':'Ⅱ';toggle.hidden=motion.matches}
  toggle.onclick=()=>{paused=!paused;update()};document.body.append(toggle);document.addEventListener('visibilitychange',update);motion.addEventListener('change',update);update();
 })();
-
-// AOS fade-up across all page sections, without nested animated blocks.
-(()=>{
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- if(!window.AOS||motion.matches)return;
- const candidates=[...document.querySelectorAll('.header,.hero-copy,.section-heading,.why-grid article,.spa-intro-copy,.spa-photo,.spa-card,.spa-note,.welcome>.eyebrow,.welcome>h2,.welcome-copy,.service-card,.service-details,.extra-service-heading,.special-grid article,.comfort-note,.price-layout>div,.gallery-heading,.gallery-layout,.reviews-layout>div,.about-grid>div,.booking-contact>div,footer .wrap')];
- const elements=candidates.filter(element=>!candidates.some(parent=>parent!==element&&parent.contains(element)));
- elements.forEach(element=>element.setAttribute('data-aos','fade-up'));
- AOS.init({duration:850,easing:'ease-out-cubic',offset:40,once:true,mirror:false,disable:()=>motion.matches});
- document.addEventListener('focusin',event=>{const element=event.target.closest('[data-aos]');if(element)element.classList.add('aos-animate')});
- motion.addEventListener('change',()=>{if(motion.matches)elements.forEach(element=>element.removeAttribute('data-aos'));else{elements.forEach(element=>element.setAttribute('data-aos','fade-up'));AOS.refreshHard()}});
-})();
