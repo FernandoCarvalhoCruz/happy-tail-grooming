@@ -113,3 +113,23 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
  function update(){document.body.classList.toggle('bubbles-paused',paused||document.hidden);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play background bubbles':'Pause background bubbles');toggle.title=paused?'Play background bubbles':'Pause background bubbles';toggle.textContent=paused?'▷':'Ⅱ';toggle.hidden=motion.matches}
  toggle.onclick=()=>{paused=!paused;update()};document.body.append(toggle);document.addEventListener('visibilitychange',update);motion.addEventListener('change',update);update();
 })();
+
+// Slide-up trial throughout the page. Content remains visible without animation support.
+(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(motion.matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
+ const blocks=[...document.querySelectorAll('main>section')].flatMap(section=>[...section.children].filter(element=>!element.classList.contains('ambient-bubbles')));
+ const animations=new Map();
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   observer.unobserve(entry.target);
+   if(motion.matches)return;
+   const animation=entry.target.animate([{translate:'0 65px'},{translate:'0 0'}],{duration:950,easing:'cubic-bezier(.2,.7,.2,1)'});
+   animations.set(entry.target,animation);
+   animation.onfinish=()=>animations.delete(entry.target);
+  });
+ },{threshold:0,rootMargin:'0px 0px -35px 0px'});
+ blocks.forEach(block=>observer.observe(block));
+ motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();animations.forEach(animation=>animation.cancel());animations.clear()}});
+})();
