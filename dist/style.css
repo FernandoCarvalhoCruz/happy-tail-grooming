@@ -64,3 +64,12 @@ main>.why{background:transparent}
 /* Client revision: handwritten opening slogan. */
 .hero h1{font-family:'Caveat',cursive;color:var(--pink);font-weight:700;font-size:80px;letter-spacing:-1px;line-height:1.05}.hero h1 span{font-size:.85em}
 @media(max-width:740px){.hero h1{font-size:clamp(54px,13vw,72px)}}
+
+/* Hero image trial: supplied three furry babies artwork, no overlay card. */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:38px;align-items:center;padding-block:35px}
+.hero-copy{max-width:none;margin:0;text-align:left;padding:30px 0}
+.hero h1{font-size:clamp(60px,6.3vw,80px)}
+.hero .actions{justify-content:flex-start}
+.hero-pets{width:100%;max-width:530px;justify-self:center}
+.hero-pets img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:740px){.hero-grid{grid-template-columns:1fr;gap:12px;padding-block:0 25px}.hero-copy{text-align:center;padding:38px 0 10px}.hero h1{font-size:clamp(54px,13vw,72px)}.hero .actions{justify-content:center}.hero-pets{max-width:410px}}
