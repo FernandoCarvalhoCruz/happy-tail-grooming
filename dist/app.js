@@ -101,7 +101,7 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
  document.querySelectorAll('main>section').forEach((section,sectionIndex)=>{
   const layer=document.createElement('div');layer.className='ambient-bubbles';layer.setAttribute('aria-hidden','true');
   layer.style.setProperty('--bubble-travel',`${section.offsetHeight+220}px`);
-  for(let i=0;i<16;i++){
+  for(let i=0;i<20;i++){
    const bubble=document.createElement('span');const seed=(i*37+sectionIndex*19)%97;
    bubble.style.cssText=`--size:${22+seed%54}px;--left:${(i*13+sectionIndex*7)%96}%;--duration:${((18+seed%18)/1.15).toFixed(3)}s;--delay:-${(i*5+sectionIndex*3)%30}s;--drift:${i%2?'':'-'}${20+seed%65}px;`;
    layer.append(bubble);
