@@ -94,15 +94,24 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
 // Decorative soap bubbles: native CSS animation, no GIFs or external libraries.
 (()=>{
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- // One viewport-wide layer keeps every bubble alive while scrolling between sections.
+ // A single document-sized field scrolls with the page, never with the viewport.
+ const main=document.querySelector('main');
  const layer=document.createElement('div');layer.className='ambient-bubbles ambient-bubbles-continuous';layer.setAttribute('aria-hidden','true');
- for(let i=0;i<25;i++){
-  const bubble=document.createElement('span');const seed=(i*37)%97;
-  const duration=(18+seed%18)/1.15;
-  bubble.style.cssText=`--size:${22+seed%54}px;--left:${(i*13)%96}%;--duration:${duration.toFixed(3)}s;--delay:-${(duration*(i+.5)/25).toFixed(3)}s;--drift:${i%2?'':'-'}${20+seed%65}px;`;
-  layer.append(bubble);
+ main.prepend(layer);
+ const mobile=window.matchMedia('(max-width: 740px)');
+ function populateBubbles(){
+  const count=Math.max(25,Math.ceil(main.offsetHeight/900)*(mobile.matches?15:25));
+  if(layer.childElementCount===count)return;
+  const bubbles=document.createDocumentFragment();
+  for(let i=0;i<count;i++){
+   const bubble=document.createElement('span');const seed=(i*37)%97;
+   const duration=(18+seed%18)/1.15;
+   bubble.style.cssText=`--size:${22+seed%54}px;--left:${(i*13)%96}%;--top:${((i+.5)/count*100).toFixed(4)}%;--duration:${duration.toFixed(3)}s;--delay:-${(duration*((i*17)%count)/count).toFixed(3)}s;--drift:${i%2?'':'-'}${20+seed%65}px;`;
+   bubbles.append(bubble);
+  }
+  layer.replaceChildren(bubbles);
  }
- document.querySelector('main').prepend(layer);
+ new ResizeObserver(populateBubbles).observe(main);mobile.addEventListener('change',populateBubbles);populateBubbles();
  const toggle=document.createElement('button');toggle.className='bubble-toggle';toggle.type='button';toggle.textContent='Ⅱ';toggle.setAttribute('aria-pressed','false');
  let paused=false;
  function update(){document.body.classList.toggle('bubbles-paused',paused||document.hidden);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play background bubbles':'Pause background bubbles');toggle.title=paused?'Play background bubbles':'Pause background bubbles';toggle.textContent=paused?'▷':'Ⅱ';toggle.hidden=motion.matches}

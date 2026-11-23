@@ -123,7 +123,9 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 main>section{isolation:auto;z-index:auto;border-radius:0}
 main>section.wrap{max-width:none;padding-inline:max(28px,calc((100% - 1124px)/2))}
 main>section>*{position:relative;z-index:2}
-main>.ambient-bubbles-continuous{position:fixed;inset:0;z-index:1;border-radius:0;--bubble-travel:calc(100vh + 220px);--bubble-travel:calc(100svh + 220px)}
+main>.ambient-bubbles-continuous{position:absolute;inset:0;z-index:1;border-radius:0;--bubble-travel:940px}
+.ambient-bubbles-continuous>span{top:var(--top);bottom:auto}
+@media(max-width:740px){.ambient-bubbles-continuous>span:nth-child(n+16){display:block}}
 .ambient-bubbles-continuous>span{animation-play-state:running}
 .bubbles-paused .ambient-bubbles-continuous>span{animation-play-state:paused}
 /* Alternating brand pinks make each section distinct. */
