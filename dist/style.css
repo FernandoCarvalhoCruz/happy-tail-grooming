@@ -148,3 +148,6 @@ footer .footer-slogan{font-family:'Great Vibes',cursive;font-size:30px;font-weig
 
 /* Price list replaces the former pricing headline. */
 .prices .price-list-heading{color:#000}
+
+/* Visible outlines on both pale and stronger pink section backgrounds. */
+.ambient-bubbles-continuous>span{border:1.8px solid #c2396b66;background:radial-gradient(circle at 29% 25%,#ffffffe6 0 7%,#ffffff57 14%,#f3a0b510 50%,#d86b9133 80%,#ffffffbf 98%);box-shadow:inset 2px 2px 6px #ffffffc9,inset -2px -3px 8px #c74f7b40}
