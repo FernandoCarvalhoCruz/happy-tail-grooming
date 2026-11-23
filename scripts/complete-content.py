@@ -53,7 +53,7 @@ for index, part in enumerate(service_parts[1:]):
 page_path = ROOT / 'dist/index.html'
 page = (ROOT / 'content-template.html').read_text(encoding='utf-8')
 welcome = re.sub(r'^# Happy Tail Grooming\s*', '', parts[0]).strip()
-welcome_html = '<section class="welcome section wrap" id="our-story" aria-labelledby="welcome-heading"><p class="eyebrow">Welcome to Happy Tail Grooming</p><h2 id="welcome-heading">More than grooming. A place to feel at home.</h2><div class="welcome-copy">' + render(welcome) + '</div></section>\n'
+welcome_html = '<section class="welcome section wrap" id="our-story" aria-labelledby="welcome-heading"><h2 id="welcome-heading">A place to feel at home</h2><div class="welcome-copy">' + render(welcome) + '</div></section>\n'
 page = page.replace('<section class="services wrap section"', welcome_html + '<section class="services wrap section"', 1)
 intro = service_parts[0].strip()
 page = page.replace('From a full groom to a quick refresh, we offer a range of grooming<br class="desktop"> services tailored to your pet’s needs.', html.escape(intro))
@@ -69,11 +69,10 @@ page = re.sub(r'<section class="about section".*?</section>', lambda _: about, p
 contact = '<section class="booking-contact section wrap" id="contact"><div class="booking-copy"><p class="eyebrow">A fresh look. A happy tail.</p><h2>Book Online</h2>' + render(sections['Book Online']) + '<button class="button book">Plan an appointment →</button><p class="small">Online booking confirmation is not available on this website yet. The form prepares a request for you to download and share with the salon. Please call to confirm availability.</p></div><div class="contact-card"><p class="eyebrow">We’d love to meet you</p><h2>Contact Us</h2>' + render(sections['Contact Us']) + '<a class="button outline" href="tel:+61404121737">Call 0404 121 737</a><a class="maps-link" href="https://maps.app.goo.gl/u2i7U7gmw1y3dLdB6" target="_blank" rel="noopener noreferrer">Find us on Google Maps ↗</a></div></section>'
 page = re.sub(r'<section class="contact wrap section".*?</section>', lambda _: contact, page, count=1, flags=re.S)
 page = page.replace('<script src="app.js"></script>', '<script src="catalogue-data.js"></script><script src="app.js"></script>')
-page = page.replace('<p class="eyebrow">Our services</p>', '<p class="eyebrow">Our Services</p>')
+page = page.replace('<p class="eyebrow">Our services</p>', '').replace('<p class="eyebrow">Our Services</p>', '')
 # Let the spa lead the page, while keeping complete supporting information accessible.
 spa = re.search(r'<section class="spa section".*?</section>', page, flags=re.S).group(0)
 page = page.replace(spa, '', 1)
-spa = spa.replace('<p class="eyebrow">A little extra love & pampering</p>', '<span class="signature-badge">The Happy Tail difference</span><p class="eyebrow">A little extra love & pampering</p>', 1)
 why = re.search(r'<section class="why section wrap".*?</section>', page, flags=re.S).group(0)
 page = page.replace(why, '', 1)
 page = page.replace('<section class="welcome section wrap"', why + '\n' + spa + '\n<section class="welcome section wrap"', 1)
