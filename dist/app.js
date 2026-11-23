@@ -18,7 +18,7 @@ services.push(
 // Keep the complete service copy and prices aligned with the supplied catalogue.
 const catalogue=window.groomingCatalogue;
 catalogue.forEach((entry,i)=>{services[i].name=entry.title;services[i].detail=entry.description+(entry.notes.length?'\n\n'+entry.notes.join('\n\n'):'')});
-services[8].detail='De-shedding: From $15 AUD. Helps reduce excess hair and manage seasonal shedding. De-matting: From $25 AUD. Gentle removal of tangles to keep your furry baby’s coat smooth and comfortable. Both services require a visual assessment to confirm the final price.';
+services[8].detail='De-shedding: From $15. Helps reduce excess hair and manage seasonal shedding. De-matting: From $25. Gentle removal of tangles to keep your furry baby’s coat smooth and comfortable. Both services require a visual assessment to confirm the final price.';
 $('#year').textContent=new Date().getFullYear();
 function renderService(s,i){return `<article class="service-card"><img src="${s.image||'Img/Or services/'+s.file}" alt="${s.name}" loading="lazy"><div class="service-content"><h3><span class="service-icon" aria-hidden="true">${s.icon}</span>${s.name}</h3><p>${s.short}</p><button class="learn" data-service="${i}">Learn More →</button></div></article>`}
 $('#service-grid').innerHTML=services.slice(0,5).map((s,i)=>renderService(s,i)).join('');
@@ -36,13 +36,13 @@ function showPrices(index){
  $('.tabs').innerHTML=tabNames.map((n,i)=>`<button id="price-tab-${i}" role="tab" aria-controls="price-results" aria-selected="${i===index}" tabindex="${i===index?0:-1}" data-tab="${i}">${n}</button>`).join('');
  const grid=$('.price-grid');grid.classList.toggle('compact-prices',index>=3);grid.setAttribute('aria-labelledby',`price-tab-${index}`);
  grid.innerHTML=entry.rows.map(row=>{const parts=row.label.match(/^(.+?) \((.+)\)$/);return `<div class="price-item"><img src="Img/Or services/${services[index].file}" alt=""><b>${parts?parts[1]:row.label}</b>${parts?`<small>(${parts[2]})</small>`:''}<strong>${row.fromPrice?'From ':''}$${row.price}</strong>${row.duration?`<span class="price-duration">${row.duration}</span>`:''}${row.note?`<p class="price-row-note">${row.note}</p>`:''}</div>`}).join('');
- $('.price-note').textContent=entry.notes.length?entry.notes.join(' '):`Prices and appointment durations for ${entry.title}. All prices in AUD.`;
+ $('.price-note').textContent=[`Prices and appointment durations for ${entry.title}.`,...entry.notes.filter(note=>!/^De-shedding and de-matting(?: services)? require a visual assessment/.test(note)),"De-shedding and de-matting require a visual assessment to confirm the final price."].join(' ');
  document.querySelectorAll('[data-tab]').forEach(button=>{
   button.onclick=()=>{showPrices(Number(button.dataset.tab));$(`#price-tab-${button.dataset.tab}`).focus()};
   button.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(index+1)%tabNames.length;else if(e.key==='ArrowLeft')next=(index+tabNames.length-1)%tabNames.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabNames.length-1;else return;e.preventDefault();showPrices(next);$(`#price-tab-${next}`).focus()};
  });
 }
-showPrices(0);$('#all-prices').onclick=()=>{$('.price-panel').scrollIntoView({behavior:'smooth',block:'center'});$('.tabs button').focus()};
+showPrices(0);
 const galleryFiles=['80420b_0d5cf89e2885461b81bfc59d91b9ff69~mv2.avif','80420b_3c7cadcc9e484c4fb38f860b12eecb54~mv2.avif','80420b_7e0d06f2e9b74cdea495e84e62ef13be~mv2.avif','80420b_a5a2aa1b0c484689ab655105329f114f~mv2.avif','80420b_ad6ff51c527d4a0ca63a116cabe23970~mv2.avif','80420b_ca4a5522f1f84ac48f7653b59cd2dfbf~mv2.avif','80420b_28a862bedfd94bd29c7441272941ae8a~mv2.avif','80420b_3308e45b510645a48a2d7d768948e3e8~mv2.avif','80420b_4c1cfa7a62f2401ba4c1101d55367844~mv2.avif','80420b_4f53fe388c344977a8fb6bc57f87e88f~mv2.avif','80420b_bf617f58f0094e08ba0a40ccb9b41172~mv2.avif','80420b_c4714133896c4314a959c36d63ce8f0c~mv2.avif','80420b_f0b805d788e946b7b585a11de5e7fb91~mv2.avif'];
 
 let featuredGalleryIndex=1;
@@ -93,7 +93,6 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
 
 // Decorative soap bubbles: native CSS animation, no GIFs or external libraries.
 (()=>{
- const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  // A single document-sized field scrolls with the page, never with the viewport.
  const main=document.querySelector('main');
  const layer=document.createElement('div');layer.className='ambient-bubbles ambient-bubbles-continuous';layer.setAttribute('aria-hidden','true');
@@ -112,8 +111,7 @@ document.querySelectorAll('[data-spa]').forEach(button=>button.addEventListener(
   layer.replaceChildren(bubbles);
  }
  new ResizeObserver(populateBubbles).observe(main);mobile.addEventListener('change',populateBubbles);populateBubbles();
- const toggle=document.createElement('button');toggle.className='bubble-toggle';toggle.type='button';toggle.textContent='Ⅱ';toggle.setAttribute('aria-pressed','false');
- let paused=false;
- function update(){document.body.classList.toggle('bubbles-paused',paused||document.hidden);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play background bubbles':'Pause background bubbles');toggle.title=paused?'Play background bubbles':'Pause background bubbles';toggle.textContent=paused?'▷':'Ⅱ';toggle.hidden=motion.matches}
- toggle.onclick=()=>{paused=!paused;update()};document.body.append(toggle);document.addEventListener('visibilitychange',update);motion.addEventListener('change',update);update();
+ // Pause decorative animation only while the browser tab is hidden.
+ function update(){document.body.classList.toggle('bubbles-paused',document.hidden)}
+ document.addEventListener('visibilitychange',update);update();
 })();

@@ -53,7 +53,7 @@ for index, part in enumerate(service_parts[1:]):
 page_path = ROOT / 'dist/index.html'
 page = (ROOT / 'content-template.html').read_text(encoding='utf-8')
 welcome = re.sub(r'^# Happy Tail Grooming\s*', '', parts[0]).strip()
-welcome_html = '<section class="welcome section wrap" id="our-story" aria-labelledby="welcome-heading"><h2 id="welcome-heading">A place to feel at home</h2><div class="welcome-copy">' + render(welcome) + '</div></section>\n'
+welcome_html = '<section class="welcome section wrap" id="our-story" aria-labelledby="welcome-heading"><h2 id="welcome-heading">More than grooming. A place to feel at home</h2><div class="welcome-copy">' + render(welcome) + '</div></section>\n'
 page = page.replace('<section class="services wrap section"', welcome_html + '<section class="services wrap section"', 1)
 intro = service_parts[0].strip()
 page = page.replace('From a full groom to a quick refresh, we offer a range of grooming<br class="desktop"> services tailored to your pet’s needs.', html.escape(intro))
@@ -91,12 +91,13 @@ def compact_about(match):
     assert len(paragraphs) == 6
     return '<div class="about-full-copy">' + ''.join(paragraphs[:2]) + '<details class="copy-details"><summary>Read Adi’s full story <span aria-hidden="true">＋</span></summary>' + ''.join(paragraphs[2:5]) + '</details>' + paragraphs[5] + '</div>'
 page = re.sub(r'<div class="about-full-copy">(.*?)</div>', compact_about, page, count=1, flags=re.S)
+page = page.replace(' AUD', '')
 page_path.write_text(page, encoding='utf-8')
 (ROOT / 'dist/catalogue-data.js').write_text('// Derived from the client-supplied content-source.md. Prices in AUD.\nwindow.groomingCatalogue = ' + json.dumps(catalogue, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
 
 # Compare every content line, including all original price lines, to public HTML.
 plain_html = html.unescape(re.sub(r'<[^>]+>', ' ', page))
-normalise = lambda text: ' '.join(text.split())
+normalise = lambda text: ' '.join(text.replace(' AUD', '').split())
 plain_html = normalise(plain_html)
 missing = []
 checked = 0
