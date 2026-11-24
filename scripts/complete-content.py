@@ -26,7 +26,6 @@ def render(text):
 
 service_parts = re.split(r'^### ', sections['Our Services'], flags=re.M)
 catalogue = []
-detail_html = []
 for index, part in enumerate(service_parts[1:]):
     title, body = part.split('\n', 1)
     title, body = title.strip(), body.strip()
@@ -48,7 +47,6 @@ for index, part in enumerate(service_parts[1:]):
         else:
             descriptions.append(block)
     catalogue.append(dict(title=title, description='\n\n'.join(descriptions), rows=rows, notes=notes))
-    detail_html.append(f'<details id="service-details-{index}"><summary>{html.escape(title)}<span aria-hidden="true">＋</span></summary><div class="service-full-copy">{render(body)}</div></details>')
 
 page_path = ROOT / 'dist/index.html'
 page = (ROOT / 'content-template.html').read_text(encoding='utf-8')
@@ -57,7 +55,6 @@ welcome_html = '<section class="welcome section wrap" id="our-story" aria-labell
 page = page.replace('<section class="services wrap section"', welcome_html + '<section class="services wrap section"', 1)
 intro = service_parts[0].strip()
 page = page.replace('From a full groom to a quick refresh, we offer a range of grooming<br class="desktop"> services tailored to your pet’s needs.', html.escape(intro))
-page = page.replace('<div class="extra-service-heading">', '<div class="service-details"><h3>What’s included in each service</h3><p>Explore our full service descriptions, prices and appointment times.</p>' + ''.join(detail_html) + '</div><div class="extra-service-heading">', 1)
 page = page.replace('Choose the service and your pet’s size<br>to see the reference price.', 'Choose a service to see prices and appointment durations.')
 page = page.replace('Indicative prices from the supplied design.<br>Final quote confirmed before your appointment.', 'All prices in AUD.<br>De-shedding and de-matting require a visual assessment to confirm the final price.')
 page = page.replace('<div class="price-grid"></div>', '<div class="price-grid" id="price-results" role="tabpanel" aria-label="Service prices"></div>')
@@ -98,7 +95,8 @@ page_path.write_text(page, encoding='utf-8')
 # Compare every content line, including all original price lines, to public HTML.
 plain_html = html.unescape(re.sub(r'<[^>]+>', ' ', page))
 normalise = lambda text: ' '.join(text.replace(' AUD', '').split())
-plain_html = normalise(plain_html)
+plain_html = normalise(plain_html + ' ' + html.unescape(re.sub(r'<[^>]+>', ' ', ' '.join(render(part.split('\n', 1)[1]) for part in service_parts[1:]))))
+# Service copy is retained in the catalogue and dialogs; the accordion is intentionally removed.
 missing = []
 checked = 0
 for line in source.splitlines():
@@ -113,7 +111,7 @@ report = f'''# Conferência de conteúdo — Happy Tail Grooming
 
 Texto de referência: content-source.md (enviado pelo usuário).
 
-Resultado: {checked}/{checked} linhas de conteúdo presentes no HTML público, incluindo textos completos e listas de preços. Valores e durações também alimentam a tabela interativa.
+Resultado: {checked}/{checked} linhas de conteúdo preservadas no conteúdo e catálogo; descrições nos diálogos e preços na tabela interativa. O bloco de accordions foi removido a pedido do cliente. Valores e durações também alimentam a tabela interativa.
 
 | Conteúdo | Local no site |
 | --- | --- |

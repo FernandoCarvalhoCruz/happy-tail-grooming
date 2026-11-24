@@ -29,19 +29,22 @@ function openBooking(index=0){$('#booking-service').selectedIndex=index;$('#form
 document.querySelectorAll('.book').forEach(b=>b.addEventListener('click',()=>openBooking()));
 document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
-document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.service);$('#service-title').textContent=services[i].name;$('#service-description').textContent=services[i].detail;$('#service-book').onclick=()=>{serviceDialog.close();openBooking(i)};serviceDialog.showModal()}));
-const tabNames=['Full Groom','Wash & Tidy','Wash & Dry','Cat Grooming','Extras'];
+document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.service);$('#service-title').textContent=services[i].name;$('#service-description').textContent=services[i].detail;$('#service-book').onclick=()=>{serviceDialog.close();openBooking(i)};$('#service-prices').onclick=()=>{serviceDialog.close();openPrices(i<4?i:5)};serviceDialog.showModal()}));
+const tabNames=['Full Groom','Wash & Tidy','Wash & Dry','Cat Grooming','Spa','Extras'];
+const priceEntries=[...catalogue.slice(0,4),{title:'Spa',rows:services.slice(9,11).map(service=>({label:service.name,image:service.image,price:null})),notes:['Spa treatment pricing is available on request.']},catalogue[4]];
 function showPrices(index){
- const entry=catalogue[index];
+ const entry=priceEntries[index];
  $('.tabs').innerHTML=tabNames.map((n,i)=>`<button id="price-tab-${i}" role="tab" aria-controls="price-results" aria-selected="${i===index}" tabindex="${i===index?0:-1}" data-tab="${i}">${n}</button>`).join('');
  const grid=$('.price-grid');grid.classList.toggle('compact-prices',index>=3);grid.setAttribute('aria-labelledby',`price-tab-${index}`);
- grid.innerHTML=entry.rows.map(row=>{const parts=row.label.match(/^(.+?) \((.+)\)$/);return `<div class="price-item"><img src="Img/Or services/${services[index].file}" alt=""><b>${parts?parts[1]:row.label}</b>${parts?`<small>(${parts[2]})</small>`:''}<strong>${row.fromPrice?'From ':''}$${row.price}</strong>${row.duration?`<span class="price-duration">${row.duration}</span>`:''}${row.note?`<p class="price-row-note">${row.note}</p>`:''}</div>`}).join('');
+ grid.innerHTML=entry.rows.map(row=>{const parts=row.label.match(/^(.+?) \((.+)\)$/);return `<div class="price-item"><img src="${row.image||'Img/Or services/'+services[index===5?4:index].file}" alt=""><b>${parts?parts[1]:row.label}</b>${parts?`<small>(${parts[2]})</small>`:''}<strong>${row.price===null?'Pricing on request':`${row.fromPrice?'From ':''}$${row.price}`}</strong>${row.duration?`<span class="price-duration">${row.duration}</span>`:''}${row.note?`<p class="price-row-note">${row.note}</p>`:''}</div>`}).join('');
  $('.price-note').textContent=[`Prices and appointment durations for ${entry.title}.`,...entry.notes.filter(note=>!/^De-shedding and de-matting(?: services)? require a visual assessment/.test(note)),"De-shedding and de-matting require a visual assessment to confirm the final price."].join(' ');
  document.querySelectorAll('[data-tab]').forEach(button=>{
   button.onclick=()=>{showPrices(Number(button.dataset.tab));$(`#price-tab-${button.dataset.tab}`).focus()};
   button.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(index+1)%tabNames.length;else if(e.key==='ArrowLeft')next=(index+tabNames.length-1)%tabNames.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabNames.length-1;else return;e.preventDefault();showPrices(next);$(`#price-tab-${next}`).focus()};
  });
 }
+function openPrices(index){showPrices(index);$('#prices').scrollIntoView({behavior:'smooth',block:'start'});$(`#price-tab-${index}`).focus({preventScroll:true})}
+$('#spa-prices').onclick=()=>{$('#spa-dialog').close();openPrices(4)};
 showPrices(0);
 const galleryFiles=['80420b_0d5cf89e2885461b81bfc59d91b9ff69~mv2.avif','80420b_3c7cadcc9e484c4fb38f860b12eecb54~mv2.avif','80420b_7e0d06f2e9b74cdea495e84e62ef13be~mv2.avif','80420b_a5a2aa1b0c484689ab655105329f114f~mv2.avif','80420b_ad6ff51c527d4a0ca63a116cabe23970~mv2.avif','80420b_ca4a5522f1f84ac48f7653b59cd2dfbf~mv2.avif','80420b_28a862bedfd94bd29c7441272941ae8a~mv2.avif','80420b_3308e45b510645a48a2d7d768948e3e8~mv2.avif','80420b_4c1cfa7a62f2401ba4c1101d55367844~mv2.avif','80420b_4f53fe388c344977a8fb6bc57f87e88f~mv2.avif','80420b_bf617f58f0094e08ba0a40ccb9b41172~mv2.avif','80420b_c4714133896c4314a959c36d63ce8f0c~mv2.avif','80420b_f0b805d788e946b7b585a11de5e7fb91~mv2.avif'];
 
