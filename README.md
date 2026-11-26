@@ -31,5 +31,5 @@ Todas as imagens estão incluídas no repositório. `npm run build` não regener
 - Avaliações reais selecionadas em carrossel automático; novas avaliações não são importadas automaticamente do Google.
 - Bolhas animadas, com pausa e respeito à preferência por movimento reduzido.
 - Serviços e preços completos, incluindo duração e condições.
-- O formulário de agendamento prepara uma solicitação para baixar; não envia nem confirma reservas.
+- Os botões de agendamento direcionam ao Groomore: https://happytailgrooming.groomore.com/?direct=1
 - Algumas fotos foram extraídas das referências do cliente; podem ser substituídas pelos originais em maior resolução.

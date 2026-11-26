@@ -25,9 +25,8 @@ $('#year').textContent=new Date().getFullYear();
 function renderService(s,i){return `<article class="service-card"><img src="${s.image||'Img/Or services/'+s.file}" alt="${s.name}" loading="lazy"><div class="service-content"><h3><span class="service-icon" aria-hidden="true">${s.icon}</span>${s.name}</h3><p>${s.short}</p><button class="learn" data-service="${i}">Learn More →</button></div></article>`}
 $('#service-grid').innerHTML=services.slice(0,5).map((s,i)=>renderService(s,i)).join('');
 $('#extra-service-grid').innerHTML=services.slice(5,9).map((s,i)=>renderService(s,i+5)).join('');
-$('#booking-service').innerHTML=services.map(s=>`<option>${s.name}</option>`).join('');
-const booking=$('#booking'),serviceDialog=$('#service-dialog');
-function openBooking(index=0){$('#booking-service').selectedIndex=index;$('#form-status').textContent='';booking.showModal()}
+const serviceDialog=$('#service-dialog');
+function openBooking(){window.location.assign('https://happytailgrooming.groomore.com/?direct=1')}
 document.querySelectorAll('.book').forEach(b=>b.addEventListener('click',()=>openBooking()));
 document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
@@ -66,8 +65,6 @@ $('#gallery-featured').onclick=()=>{$('#lightbox img').src=$('#gallery-featured-
 $('#previous').onclick=()=>showGalleryPhoto(featuredGalleryIndex-1);$('#next').onclick=()=>showGalleryPhoto(featuredGalleryIndex+1);
 $('.gallery-layout').addEventListener('keydown',event=>{if(event.key==='ArrowRight'){event.preventDefault();showGalleryPhoto(featuredGalleryIndex+1)}else if(event.key==='ArrowLeft'){event.preventDefault();showGalleryPhoto(featuredGalleryIndex-1)}});
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))},{rootMargin:'-15% 0px -60% 0px'});document.querySelectorAll('main section[id]').forEach(s=>observer.observe(s));
-const today=new Date();$('#booking-form input[type=date]').min=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-$('#booking-form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const content=`HAPPY TAIL GROOMING — APPOINTMENT REQUEST\n\nName: ${f.get('name')}\nEmail: ${f.get('email')}\nPet: ${f.get('furry baby')}\nPreferred date: ${f.get('date')}\nService: ${f.get('service')}\nNotes: ${f.get('notes')}\n\nThis is a request, not a confirmed booking. Please share with the salon to confirm availability and pricing.`;const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='happy-tail-appointment-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#form-status').textContent='Request downloaded. Share it with the salon to arrange your appointment.'};
 
 // Google Maps excerpts checked 14 November 2026. This is a curated snapshot, not a live feed.
 (()=>{

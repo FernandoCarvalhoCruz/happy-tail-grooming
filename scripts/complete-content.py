@@ -63,7 +63,7 @@ page = page.replace('A look at some of our happy clients!', html.escape(sections
 about_key = next(key for key in sections if key.startswith('Meet Adiléia'))
 about = '<section class="about section" id="about"><div class="wrap about-grid"><div class="about-photo"><img src="Img/About Us.avif" alt="Adiléia at Happy Tail Grooming" loading="lazy"><span>Made with love, always. ♡</span></div><div><p class="eyebrow">About me</p><h2>' + html.escape(about_key) + '</h2><div class="about-full-copy">' + render(sections[about_key]) + '</div></div></div></section>'
 page = re.sub(r'<section class="about section".*?</section>', lambda _: about, page, count=1, flags=re.S)
-contact = '<section class="booking-contact section wrap" id="contact"><div class="booking-copy"><p class="eyebrow">A fresh look. A happy tail.</p><h2>Book Online</h2>' + render(sections['Book Online']) + '<button class="button book">Plan an appointment →</button><p class="small">Online booking confirmation is not available on this website yet. The form prepares a request for you to download and share with the salon. Please call to confirm availability.</p></div><div class="contact-card"><p class="eyebrow">We’d love to meet you</p><h2>Contact Us</h2>' + render(sections['Contact Us']) + '<a class="button outline" href="tel:+61404121737">Call 0404 121 737</a><a class="maps-link" href="https://maps.app.goo.gl/u2i7U7gmw1y3dLdB6" target="_blank" rel="noopener noreferrer">Find us on Google Maps ↗</a></div></section>'
+contact = '<section class="booking-contact section wrap" id="contact"><div class="booking-copy"><p class="eyebrow">A fresh look. A happy tail.</p><h2>Book Online</h2>' + render(sections['Book Online']) + '<button class="button book">Book Now</button></div><div class="contact-card"><p class="eyebrow">We’d love to meet you</p><h2>Contact Us</h2>' + render(sections['Contact Us']) + '<a class="button outline" href="tel:+61404121737">Call 0404 121 737</a><a class="maps-link" href="https://maps.app.goo.gl/u2i7U7gmw1y3dLdB6" target="_blank" rel="noopener noreferrer">Find us on Google Maps ↗</a></div></section>'
 page = re.sub(r'<section class="contact wrap section".*?</section>', lambda _: contact, page, count=1, flags=re.S)
 if not re.search(r'<script src="catalogue-data\.js', page):
     page = re.sub(r'(<script src="app\.js[^"]*"></script>)', r'<script src="catalogue-data.js?v=cat-prices-20261126"></script>\1', page)
@@ -127,7 +127,7 @@ Resultado: {checked}/{checked} linhas de conteúdo preservadas no conteúdo e ca
 | Texto de agendamento | Book Online |
 | Endereço, telefone e horário de segunda a sábado, 8h–16h | Contact Us |
 
-Limitação funcional: o formulário continua gerando uma solicitação local; não confirma reservas. Essa condição aparece junto do texto de agendamento.
+Agendamento: os botões direcionam ao Groomore.
 
 As seções de spa, cuidados especiais e avaliações foram preservadas.
 '''
