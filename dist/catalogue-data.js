@@ -149,21 +149,28 @@ window.groomingCatalogue = [
   },
   {
     "title": "Cat Grooming",
-    "description": "Our cat grooming services are designed to provide gentle and comfortable care for feline companions. Our standard service includes a wash with premium hypoallergenic shampoo, blow-dry, brushing, nail trimming, ear cleaning, and paw pad care.\n\nWe also offer a water-free dry shampoo alternative using a gentle, moisturising product that deeply cleans the coat while reducing drying time.",
+    "description": "For the safety and well-being of your cat and our team, we reserve the right to discontinue or decline any grooming procedure if your cat becomes excessively stressed or uncomfortable.\n\nPlease contact us directly for an assessment and personalised quote.",
     "rows": [
       {
-        "label": "Cat Wash and Tidy",
+        "label": "Cat Bath & Tidy",
         "price": 130,
         "fromPrice": false,
-        "duration": "1 hr 30 min",
-        "note": null
+        "duration": null,
+        "note": "A gentle grooming experience that includes a warm bath, blow-dry, thorough brushing, nail trimming, ear cleaning, paw trimming and a light tidy to keep your cat clean, comfortable and looking their best."
       },
       {
-        "label": "Dry Shampoo Bath",
-        "price": 110,
+        "label": "Cat Dry Shampoo & Tidy",
+        "price": 120,
         "fromPrice": false,
-        "duration": "1 hr",
-        "note": null
+        "duration": null,
+        "note": "A waterless grooming experience ideal for cats who prefer not to be bathed. Includes dry shampoo cleansing, thorough brushing, nail trimming, ear cleaning, paw trimming and a light tidy."
+      },
+      {
+        "label": "Cat Full Body Clip",
+        "price": 300,
+        "fromPrice": true,
+        "duration": null,
+        "note": "A specialised full-body clipping service performed by two experienced team members. This service is available by prior assessment only, depending on your cat’s coat condition, temperament and grooming requirements."
       }
     ],
     "notes": []

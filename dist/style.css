@@ -156,3 +156,8 @@ footer .footer-slogan{font-family:'Great Vibes',cursive;font-size:30px;font-weig
 
 /* Keep mobile price options black, including the selected service. */
 .prices .tabs button,.prices .tabs button[aria-selected=true]{color:#000;-webkit-text-fill-color:#000}
+
+/* Center the third cat service beneath the first two. */
+.price-grid[aria-labelledby="price-tab-3"]>.price-item:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:50%;border-right:0}
+
+.spa-inclusions{margin:32px 0}.spa-inclusions h3{text-align:center}.spa-inclusions ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;max-width:850px;margin:24px auto;padding-left:22px}.spa-inclusions li{padding-left:4px}@media(max-width:600px){.spa-inclusions ul{grid-template-columns:1fr}}

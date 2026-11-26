@@ -50,13 +50,13 @@ Recommended for short-haired pets, this service provides a refreshing and gentle
 
 ### Cat Grooming
 
-Our cat grooming services are designed to provide gentle and comfortable care for feline companions. Our standard service includes a wash with premium hypoallergenic shampoo, blow-dry, brushing, nail trimming, ear cleaning, and paw pad care.
+- Cat Bath & Tidy: $130 AUD. A gentle grooming experience that includes a warm bath, blow-dry, thorough brushing, nail trimming, ear cleaning, paw trimming and a light tidy to keep your cat clean, comfortable and looking their best.
+- Cat Dry Shampoo & Tidy: $120 AUD. A waterless grooming experience ideal for cats who prefer not to be bathed. Includes dry shampoo cleansing, thorough brushing, nail trimming, ear cleaning, paw trimming and a light tidy.
+- Cat Full Body Clip: From $300 AUD. A specialised full-body clipping service performed by two experienced team members. This service is available by prior assessment only, depending on your cat’s coat condition, temperament and grooming requirements.
 
-We also offer a water-free dry shampoo alternative using a gentle, moisturising product that deeply cleans the coat while reducing drying time.
+For the safety and well-being of your cat and our team, we reserve the right to discontinue or decline any grooming procedure if your cat becomes excessively stressed or uncomfortable.
 
-**Prices and Duration:**
-- Cat Wash and Tidy: $130 AUD — 1 hr 30 min
-- Dry Shampoo Bath: $110 AUD — 1 hr
+Please contact us directly for an assessment and personalised quote.
 
 ### Additional Grooming Services
 

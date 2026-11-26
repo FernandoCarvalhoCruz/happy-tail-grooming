@@ -65,7 +65,8 @@ about = '<section class="about section" id="about"><div class="wrap about-grid">
 page = re.sub(r'<section class="about section".*?</section>', lambda _: about, page, count=1, flags=re.S)
 contact = '<section class="booking-contact section wrap" id="contact"><div class="booking-copy"><p class="eyebrow">A fresh look. A happy tail.</p><h2>Book Online</h2>' + render(sections['Book Online']) + '<button class="button book">Plan an appointment →</button><p class="small">Online booking confirmation is not available on this website yet. The form prepares a request for you to download and share with the salon. Please call to confirm availability.</p></div><div class="contact-card"><p class="eyebrow">We’d love to meet you</p><h2>Contact Us</h2>' + render(sections['Contact Us']) + '<a class="button outline" href="tel:+61404121737">Call 0404 121 737</a><a class="maps-link" href="https://maps.app.goo.gl/u2i7U7gmw1y3dLdB6" target="_blank" rel="noopener noreferrer">Find us on Google Maps ↗</a></div></section>'
 page = re.sub(r'<section class="contact wrap section".*?</section>', lambda _: contact, page, count=1, flags=re.S)
-page = page.replace('<script src="app.js"></script>', '<script src="catalogue-data.js"></script><script src="app.js"></script>')
+if not re.search(r'<script src="catalogue-data\.js', page):
+    page = re.sub(r'(<script src="app\.js[^"]*"></script>)', r'<script src="catalogue-data.js?v=cat-prices-20261126"></script>\1', page)
 page = page.replace('<p class="eyebrow">Our services</p>', '').replace('<p class="eyebrow">Our Services</p>', '')
 # Let the spa lead the page, while keeping complete supporting information accessible.
 spa = re.search(r'<section class="spa section".*?</section>', page, flags=re.S).group(0)
@@ -106,7 +107,7 @@ for line in source.splitlines():
         if normalise(clean) not in plain_html:
             missing.append(clean)
 assert not missing, missing
-assert [len(s['rows']) for s in catalogue] == [6, 6, 6, 2, 4]
+assert [len(s['rows']) for s in catalogue] == [6, 6, 6, 3, 4]
 report = f'''# Conferência de conteúdo — Happy Tail Grooming
 
 Texto de referência: content-source.md (enviado pelo usuário).
@@ -119,7 +120,7 @@ Resultado: {checked}/{checked} linhas de conteúdo preservadas no conteúdo e ca
 | Full Groom: descrição e 6 valores/durações | Services e Price List |
 | Wash and Tidy: descrição e 6 valores/durações | Services e Price List |
 | Wash and Dry: descrição e 6 valores/durações | Services e Price List |
-| Cat Grooming e alternativa sem água: 2 valores/durações | Services e Price List |
+| Cat Grooming: 3 serviços, preços e condições | Services e Price List |
 | 4 adicionais, valores iniciais e condições | Services e Price List |
 | Biografia completa da Adi | About |
 | Apresentação da galeria | Gallery |
@@ -131,4 +132,4 @@ Limitação funcional: o formulário continua gerando uma solicitação local; n
 As seções de spa, cuidados especiais e avaliações foram preservadas.
 '''
 (ROOT / 'CONTENT-AUDIT.md').write_text(report, encoding='utf-8')
-print(f'PASS: {checked}/{checked} content lines preserved; 24 price entries derived from source.')
+print(f'PASS: {checked}/{checked} content lines preserved; 25 price entries derived from source.')
