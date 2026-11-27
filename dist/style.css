@@ -161,4 +161,4 @@ footer .footer-slogan{font-family:'Great Vibes',cursive;font-size:30px;font-weig
 .price-grid[aria-labelledby="price-tab-3"]>.price-item:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:50%;border-right:0}
 
 /* Center the spa section title on phones. */
-@media(max-width:740px){#spa-heading{text-align:center}}
+@media(max-width:740px){.spa-intro-copy{width:100%;min-width:0}#spa-heading{display:block;width:100%;margin-inline:auto;text-align:center}}
