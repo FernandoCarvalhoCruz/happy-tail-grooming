@@ -159,3 +159,6 @@ footer .footer-slogan{font-family:'Great Vibes',cursive;font-size:30px;font-weig
 
 /* Center the third cat service beneath the first two. */
 .price-grid[aria-labelledby="price-tab-3"]>.price-item:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:50%;border-right:0}
+
+/* Center the spa section title on phones. */
+@media(max-width:740px){#spa-heading{text-align:center}}
